@@ -1,0 +1,64 @@
+{
+  "name": "@wapilot/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript/JavaScript SDK for the WAPilot Developer API (WhatsApp messaging, contacts, templates, flows, campaigns)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/smoke.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "wapilot",
+    "whatsapp",
+    "whatsapp-api",
+    "developer-api",
+    "sdk",
+    "typescript"
+  ],
+  "author": "WAPilot",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Parag0712/wapilot-sdk.git"
+  },
+  "homepage": "https://developer-api.wapilot.io/v1/docs",
+  "bugs": {
+    "url": "https://github.com/Parag0712/wapilot-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
