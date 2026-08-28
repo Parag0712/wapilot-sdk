@@ -81,7 +81,7 @@ Optional header: `Idempotency-Key: your-unique-key` on message sends.
 |------------|------|-------|--------------|
 | `list({ page?, per_page?, search? })` | `GET /contacts` | read | query pagination |
 | `get(id)` | `GET /contacts/:id` | read | uuid |
-| `create(body)` | `POST /contacts` | write | `{ phone, first_name?, last_name?, name?, email? }` — phone E.164 `+91…` |
+| `create(body)` | `POST /contacts` | write | `{ phone, first_name?, last_name?, name?, email? }` — phone E.164 `+918140501868` |
 | `update(id, body)` | `PUT /contacts/:id` | write | same fields, all optional |
 | `delete(id)` | `DELETE /contacts/:id` | write | — |
 | `bulk({ contacts[] })` | `POST /contacts/bulk` | write | up to 1000; returns 202 + `operation_id` |
@@ -90,9 +90,9 @@ Optional header: `Idempotency-Key: your-unique-key` on message sends.
 | `unassignLabels(body)` | `POST /contacts/labels/unassign` | write | `{ contact_uuids[], tag_uuid[] }` |
 
 ```typescript
-const c = await wapilot.contacts.create({ phone: '+919876543210', first_name: 'Ada' });
+const c = await wapilot.contacts.create({ phone: '+918140501868', first_name: 'Ada' });
 const id = c.data?.uuid ?? c.data?.id;
-await wapilot.contacts.bulk({ contacts: [{ first_name: 'A', phone: '+91…' }] });
+await wapilot.contacts.bulk({ contacts: [{ first_name: 'A', phone: '+918140501868' }] });
 ```
 
 ---
@@ -163,14 +163,14 @@ await wapilot.contacts.bulk({ contacts: [{ first_name: 'A', phone: '+91…' }] }
 **Text:**
 
 ```json
-{ "to": "+919876543210", "type": "text", "text": "Hello!", "first_name": "Ada" }
+{ "to": "+918140501868", "type": "text", "text": "Hello!", "first_name": "Ada" }
 ```
 
 **Template:**
 
 ```json
 {
-  "to": "+919876543210",
+  "to": "+918140501868",
   "type": "template",
   "template_uuid": "uuid-here",
   "components": [{ "type": "body", "parameters": [{ "type": "text", "text": "Ada" }] }]
@@ -180,7 +180,7 @@ await wapilot.contacts.bulk({ contacts: [{ first_name: 'A', phone: '+91…' }] }
 **Media:**
 
 ```json
-{ "to": "+919876543210", "type": "media", "media_type": "image", "media_url": "https://…", "caption": "Hi" }
+{ "to": "+918140501868", "type": "media", "media_type": "image", "media_url": "https://…", "caption": "Hi" }
 ```
 
 Phone must be E.164 (`+` + country code). Outside 24h session window, only approved templates work.
@@ -321,7 +321,7 @@ Keyword auto-replies (basic replies).
 
 ```json
 {
-  "customer_phone": "+919876543210",
+  "customer_phone": "+918140501868",
   "external_id": "shop-order-99",
   "catalog_id": "CAT123",
   "items": [{ "product_retailer_id": "SKU-1", "quantity": 1, "item_price": 19.99, "currency": "USD" }]
@@ -351,7 +351,7 @@ Keyword auto-replies (basic replies).
   "start_time": "2026-08-15T10:00:00+05:30",
   "contact_uuid": "uuid",
   "name": "Ada",
-  "phone": "+919876543210",
+  "phone": "+918140501868",
   "email": "ada@example.com",
   "answers": { "question_id": "answer" },
   "notify_customer": true,
@@ -387,7 +387,7 @@ const wapilot = new Wapilot({ apiKey: 'wp_live_…' });
 await wapilot.verify();
 
 const sent = await wapilot.messages.send({
-  to: '+919876543210',
+  to: '+918140501868',
   type: 'text',
   text: 'Hello from WAPilot!',
   first_name: 'Ada',
@@ -403,7 +403,7 @@ if (opId) {
 ### B. Create contact → label → send template
 
 ```typescript
-const created = await wapilot.contacts.create({ phone: '+919876543210', first_name: 'Ada' });
+const created = await wapilot.contacts.create({ phone: '+918140501868', first_name: 'Ada' });
 const contactId = created.data?.uuid ?? created.data?.id;
 
 const label = await wapilot.labels.create({ name: 'VIP', color: '#FF5733' });
@@ -415,7 +415,7 @@ const templates = await wapilot.templates.list({ page: 1, per_page: 5 });
 const templateUuid = templates.data?.[0]?.uuid;
 
 await wapilot.messages.send({
-  to: '+919876543210',
+  to: '+918140501868',
   type: 'template',
   template_uuid: templateUuid,
   components: [{ type: 'body', parameters: [{ type: 'text', text: 'Ada' }] }],
@@ -427,7 +427,7 @@ await wapilot.messages.send({
 ```typescript
 const bulk = await wapilot.contacts.bulk({
   contacts: [
-    { first_name: 'Ada', phone: '+919876543210' },
+    { first_name: 'Ada', phone: '+918140501868' },
     { first_name: 'Alan', phone: '+441234567890' },
   ],
 });
@@ -463,7 +463,7 @@ const startTime = slots.data?.[0]?.start_time;
 await wapilot.appointments.book(configId, {
   start_time: startTime,
   name: 'Ada',
-  phone: '+919876543210',
+  phone: '+918140501868',
   notify_customer: true,
 });
 ```

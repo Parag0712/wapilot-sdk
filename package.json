@@ -45,7 +45,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Parag0712/wapilot-sdk.git"
+    "url": "git+https://github.com/Parag0712/wapilot-sdk.git"
   },
   "homepage": "https://developer-api.wapilot.io/v1/docs",
   "bugs": {

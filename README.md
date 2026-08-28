@@ -47,13 +47,13 @@ try {
   console.log(organization_id, scopes);
 
   const created = await wapilot.contacts.create({
-    phone: '+919876543210',
+    phone: '+918140501868',
     first_name: 'Ada',
   });
   const id = readResourceId(created);
 
   await wapilot.messages.send({
-    to: '+919876543210',
+    to: '+918140501868',
     type: 'text',
     text: 'Hello from WAPilot SDK',
   });
@@ -119,7 +119,7 @@ Every request sends `Authorization: Bearer YOUR_API_KEY`.
 
 ```typescript
 const sent = await wapilot.messages.send(
-  { to: '+919876543210', type: 'text', text: 'Hello!', first_name: 'Ada' },
+  { to: '+918140501868', type: 'text', text: 'Hello!', first_name: 'Ada' },
   'my-idempotency-key-001', // optional Idempotency-Key header
 );
 
@@ -135,7 +135,7 @@ Most writes return **202 Accepted** — not delivered yet. Poll `operations.get`
 ### 2. Create contact → assign label → send template
 
 ```typescript
-const created = await wapilot.contacts.create({ phone: '+919876543210', first_name: 'Ada' });
+const created = await wapilot.contacts.create({ phone: '+918140501868', first_name: 'Ada' });
 const contactId = readResourceId(created)!;
 
 const label = await wapilot.labels.create({ name: 'VIP', color: '#FF5733' });
@@ -144,7 +144,7 @@ const labelId = readResourceId(label)!;
 await wapilot.contacts.assignLabels({ contact_uuids: [contactId], tag_uuid: [labelId] });
 
 await wapilot.messages.send({
-  to: '+919876543210',
+  to: '+918140501868',
   type: 'template',
   template_uuid: 'your-approved-template-uuid',
   components: [{ type: 'body', parameters: [{ type: 'text', text: 'Ada' }] }],
@@ -156,7 +156,7 @@ await wapilot.messages.send({
 ```typescript
 const bulk = await wapilot.contacts.bulk({
   contacts: [
-    { first_name: 'Ada', phone: '+919876543210', email: 'ada@example.com' },
+    { first_name: 'Ada', phone: '+918140501868', email: 'ada@example.com' },
     { first_name: 'Alan', last_name: 'Turing', phone: '+441234567890' },
   ],
 });
@@ -198,7 +198,7 @@ const startTime = (slots.data as { start_time: string }[])?.[0]?.start_time;
 await wapilot.appointments.book(configId, {
   start_time: startTime,
   name: 'Ada',
-  phone: '+919876543210',
+  phone: '+918140501868',
   notify_customer: true,
 });
 ```
@@ -283,7 +283,7 @@ Non-2xx responses throw `WapilotError` with `.status`, `.message`, `.body`, `.co
 | `contacts.assignLabels(body)` | `POST /contacts/labels/assign` | write | `{ contact_uuids[], tag_uuid[] }` |
 | `contacts.unassignLabels(body)` | `POST /contacts/labels/unassign` | write | `{ contact_uuids[], tag_uuid[] }` |
 
-Phone numbers must be **E.164** (`+919876543210`).
+Phone numbers must be **E.164** (`+918140501868`).
 
 ---
 
@@ -345,13 +345,13 @@ await wapilot.templates.create({
 
 **Text:**
 ```typescript
-await wapilot.messages.send({ to: '+91…', type: 'text', text: 'Hi' });
+await wapilot.messages.send({ to: '+918140501868', type: 'text', text: 'Hi' });
 ```
 
 **Template:**
 ```typescript
 await wapilot.messages.send({
-  to: '+91…',
+  to: '+918140501868',
   type: 'template',
   template_uuid: '…',
   components: [{ type: 'body', parameters: [{ type: 'text', text: 'Ada' }] }],
@@ -361,7 +361,7 @@ await wapilot.messages.send({
 **Media:**
 ```typescript
 await wapilot.messages.send({
-  to: '+91…',
+  to: '+918140501868',
   type: 'media',
   media_type: 'image',
   media_url: 'https://…',
@@ -472,7 +472,7 @@ await wapilot.triggers.create({
 
 ```typescript
 await wapilot.orders.create({
-  customer_phone: '+919876543210',
+  customer_phone: '+918140501868',
   external_id: 'shop-order-99',
   catalog_id: 'CAT123',
   items: [{ product_retailer_id: 'SKU-1', quantity: 1, item_price: 19.99, currency: 'USD' }],
@@ -511,7 +511,7 @@ SSE events: `meta` → `delta` (append `data.text`) → `done` | `error`
 ```typescript
 import { unwrapData, readResourceId, assertOk } from '@wapilot/sdk';
 
-const envelope = await wapilot.contacts.create({ phone: '+91…', first_name: 'A' });
+const envelope = await wapilot.contacts.create({ phone: '+918140501868', first_name: 'A' });
 const id = readResourceId(envelope); // uuid/id from nested data
 const data = unwrapData(envelope);   // envelope.data
 assertOk(envelope);                  // throw if not success
